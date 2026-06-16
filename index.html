@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLM Afvalscheiding – Professionele Cursus voor Monteurs</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ======================================================
+                   RESET & BASIS
+                ====================================================== */
+        :root {
+            --klm-blauw: #003082;
+            --klm-lichtblauw: #00A1DE;
+            --klm-geel: #FFD500;
+            --bak-blauw: #0066B3;
+            --bak-geel: #D4A800;
+            --bak-groen: #2E7D32;
+            --bak-rood: #C62828;
+            --wit: #FFFFFF;
+            --lichtgrijs: #F0F2F5;
+            --grijs: #DDE1E6;
+            --donkergrijs: #4A5568;
+            --zwart: #1A1A2E;
+            --schaduw: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --schaduw-hover: 0 8px 35px rgba(0, 0, 0, 0.15);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--lichtgrijs);
+            color: var(--zwart);
+            line-height: 1.6;
+        }
+
+        /* ======================================================
+                   SKIP LINK
+                ====================================================== */
+        .skip-link {
+            position: absolute;
+            top: -150px;
+            left: 20px;
+            background: var(--klm-blauw);
+            color: var(--wit);
+            padding: 14px 24px;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            z-index: 9999;
+            font-weight: 700;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--klm-geel);
+            outline-offset: 2px;
+        }
+
+        /* ======================================================
+                   VOORTGANGSBALK
+                ====================================================== */
+        .progress-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 950;
+            background: var(--wit);
+            height: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--klm-lichtblauw), #00C9A7);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* ======================================================
+                   STICKY NAVIGATIE
+                ====================================================== */
+        .sticky-nav {
+            position: sticky;
+            top: 6px;
+            z-index: 900;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--grijs);
+            padding: 8px 16px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+        }
+        .sticky-nav a {
+            text-decoration: none;
+            color: var(--klm-blauw);
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 8px 14px;
+            border-radius: 24px;
+            transition: var(--transition);
+            white-space: nowrap;
+            border: 2px solid transparent;
+        }
+        .sticky-nav a:hover,
+        .sticky-nav a:focus {
+            background: #E8F4FD;
+            border-color: var(--klm-lichtblauw);
+            outline: none;
+        }
+        .sticky-nav a.nav-active {
+            background: var(--klm-blauw);
+            color: var(--wit);
+            border-color: var(--klm-blauw);
+        }
+
+        /* ======================================================
+                   HERO
+                ====================================================== */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 48, 130, 0.75), rgba(0, 48, 130, 0.85)),
+                url('https://www.biltz.nl/wp-content/uploads/2020/02/MSF7339-Pano_fullsize-scaled.jpg') center/cover;
+            padding: 140px 24px 100px;
+            text-align: center;
+            color: var(--wit);
+            border-bottom: 6px solid var(--klm-geel);
+            position: relative;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--klm-geel);
+        }
+        .hero .badge {
+            display: inline-block;
+            background: var(--klm-geel);
+            color: var(--klm-blauw);
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 4px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+            letter-spacing: -0.02em;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            opacity: 0.92;
+            margin-bottom: 28px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero .subtitle {
+            font-weight: 500;
+            opacity: 0.75;
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        /* ======================================================
+                   SECTIE HEADERS
+                ====================================================== */
+        .section-header {
+            background: var(--klm-blauw);
+            padding: 50px 24px 44px;
+            text-align: center;
+            color: var(--wit);
+            border-top: 4px solid var(--klm-geel);
+        }
+        .section-header h2 {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+        .section-header p {
+            opacity: 0.85;
+            margin-top: 6px;
+            font-size: 1.05rem;
+        }
+
+        /* ======================================================
+                   CONTENT SECTIES
+                ====================================================== */
+        .content-section {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 48px 24px 56px;
+        }
+        .content-section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+            color: var(--klm-blauw);
+            font-weight: 800;
+        }
+
+        /* ======================================================
+                   GRID & CARDS
+                ====================================================== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .card {
+            background: var(--wit);
+            padding: 26px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--schaduw);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .card:hover {
+            box-shadow: var(--schaduw-hover);
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--klm-blauw);
+            font-weight: 700;
+        }
+        .card p {
+            color: var(--donkergrijs);
+            font-size: 0.95rem;
+        }
+        .card ul {
+            color: var(--donkergrijs);
+            font-size: 0.95rem;
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        .card ul li {
+            margin-bottom: 4px;
+        }
+
+        /* Card kleuren */
+        .card.blue {
+            border-left: 6px solid var(--bak-blauw);
+        }
+        .card.yellow {
+            border-left: 6px solid var(--bak-geel);
+        }
+        .card.green {
+            border-left: 6px solid var(--bak-groen);
+        }
+        .card.red {
+            border-left: 6px solid var(--bak-rood);
+        }
+        .card.milieu {
+            border-left: 6px solid #43A047;
+        }
+        .card.kosten {
+            border-left: 6px solid #F57C00;
+        }
+        .card.veiligheid {
+            border-left: 6px solid #D32F2F;
+        }
+        .card.danger {
+            border-left: 6px solid #C62828;
+            background: #FFF5F5;
+        }
+        .card.info {
+            border-left: 6px solid var(--klm-lichtblauw);
+        }
+        .card.quote {
+            background: #F0F7FF;
+            border-left: 6px solid var(--klm-blauw);
+        }
+
+        /* ======================================================
+                   STATS
+                ====================================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            background: var(--wit);
+            padding: 20px 16px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--schaduw);
+            transition: var(--transition);
+        }
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--schaduw-hover);
+        }
+        .stat-item .number {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--klm-blauw);
+            line-height: 1.2;
+        }
+        .stat-item .label {
+            font-size: 0.85rem;
+            color: var(--donkergrijs);
+        }
+
+        /* ======================================================
+                   KNOMMEN
+                ====================================================== */
+        .btn {
+            display: inline-block;
+            background: var(--klm-lichtblauw);
+            color: var(--wit);
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 16px rgba(0, 161, 222, 0.3);
+            text-align: center;
+        }
+        .btn:hover,
+        .btn:focus {
+            background: #008DC7;
+            box-shadow: 0 6px 28px rgba(0, 161, 222, 0.45);
+            transform: translateY(-3px);
+            outline: none;
+        }
+        .btn:focus-visible {
+            outline: 3px solid var(--klm-blauw);
+            outline-offset: 3px;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--klm-blauw);
+            border: 2px solid var(--klm-blauw);
+            box-shadow: none;
+        }
+        .btn-outline:hover,
+        .btn-outline:focus {
+            background: var(--klm-blauw);
+            color: var(--wit);
+            box-shadow: 0 4px 20px rgba(0, 48, 130, 0.3);
+        }
+        .btn-small {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            border-radius: 24px;
+        }
+        .btn-success {
+            background: #43A047;
+            box-shadow: 0 4px 16px rgba(67, 160, 71, 0.35);
+        }
+        .btn-success:hover {
+            background: #2E7D32;
+            box-shadow: 0 6px 24px rgba(67, 160, 71, 0.45);
+        }
+        .btn-danger {
+            background: #D32F2F;
+            box-shadow: 0 4px 16px rgba(211, 47, 47, 0.3);
+        }
+        .btn-danger:hover {
+            background: #B71C1C;
+        }
+        .btn-gold {
+            background: var(--klm-geel);
+            color: var(--klm-blauw);
+            box-shadow: 0 4px 16px rgba(255, 213, 0, 0.35);
+        }
+        .btn-gold:hover {
+            background: #E6C200;
+            color: var(--klm-blauw);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        /* ======================================================
+                   INFO BLOCKS
+                ====================================================== */
+        .info-block {
+            background: var(--wit);
+            padding: 24px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--schaduw);
+            margin-bottom: 24px;
+        }
+        .info-block h3 {
+            color: var(--klm-blauw);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .info-block ul {
+            padding-left: 20px;
+            color: var(--donkergrijs);
+        }
+        .info-block ul li {
+            margin-bottom: 6px;
+        }
+        .info-block.blue-bg {
+            background: #E8F4FD;
+            border-left: 6px solid var(--klm-lichtblauw);
+        }
+        .info-block.yellow-bg {
+            background: #FFF8E1;
+            border-left: 6px solid #FFB300;
+        }
+        .info-block.green-bg {
+            background: #E8F5E9;
+            border-left: 6px solid #43A047;
+        }
+        .info-block.red-bg {
+            background: #FFEBEE;
+            border-left: 6px solid #D32F2F;
+        }
+
+        .alert-box {
+            padding: 18px 22px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-left: 6px solid;
+        }
+        .alert-box.alert-danger {
+            background: #FFF5F5;
+            border-color: #D32F2F;
+            color: #B71C1C;
+        }
+        .alert-box.alert-warning {
+            background: #FFF8E1;
+            border-color: #F57C00;
+            color: #E65100;
+        }
+        .alert-box.alert-success {
+            background: #E8F5E9;
+            border-color: #43A047;
+            color: #1B5E20;
+        }
+        .alert-box.alert-info {
+            background: #E3F2FD;
+            border-color: #1565C0;
+            color: #0D47A1;
+        }
+
+        /* ======================================================
+                   DRAG & DROP
+                ====================================================== */
+        .exercise-wrapper {
+            display: flex;
+            gap: 36px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .items-panel,
+        .bins-panel {
+            flex: 1 1 280px;
+            min-width: 260px;
+        }
+        .items-panel h3,
+        .bins-panel h3 {
+            margin-bottom: 12px;
+            color: var(--klm-blauw);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .draggable {
+            background: var(--wit);
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-radius: var(--radius-sm);
+            cursor: grab;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            font-weight: 500;
+            transition: var(--transition);
+            user-select: none;
+            border: 2px solid var(--grijs);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            touch-action: none;
+        }
+        .draggable:hover:not(.placed) {
+            box-shadow: var(--schaduw-hover);
+            border-color: var(--klm-lichtblauw);
+            transform: translateX(4px);
+        }
+        .draggable.dragging {
+            opacity: 0.4;
+            cursor: grabbing;
+            border-color: var(--klm-lichtblauw);
+            background: #E8F4FD;
+            transform: scale(0.97);
+        }
+        .draggable.placed {
+            opacity: 0.6;
+            pointer-events: none;
+            cursor: default;
+            background: #E8F5E9;
+            border-color: #43A047;
+            text-decoration: line-through;
+            text-decoration-color: #43A047;
+        }
+
+        .bin {
+            background: #F0F0F5;
+            padding: 18px 18px;
+            margin: 10px 0;
+            border-radius: var(--radius-sm);
+            min-height: 70px;
+            transition: var(--transition);
+            border: 3px dashed #CCC;
+            font-weight: 600;
+            color: #555;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bin .bin-icon {
+            font-size: 1.4rem;
+        }
+        .bin.drag-over {
+            background: #D4EDDA;
+            border-color: #43A047;
+            border-style: solid;
+            transform: scale(1.02);
+        }
+        .bin.drag-over-wrong {
+            background: #FCE4E4;
+            border-color: #D32F2F;
+            border-style: solid;
+            animation: shake 0.4s ease;
+        }
+        .bin.highlight-good {
+            background: #D4EDDA;
+            border-color: #43A047;
+            border-style: solid;
+            animation: pulse-green 0.6s ease;
+        }
+        .bin.highlight-bad {
+            background: #FCE4E4;
+            border-color: #D32F2F;
+            border-style: solid;
+            animation: shake 0.5s ease;
+        }
+        .bin.blue {
+            border-left: 8px solid var(--bak-blauw);
+        }
+        .bin.yellow {
+            border-left: 8px solid var(--bak-geel);
+        }
+        .bin.green {
+            border-left: 8px solid var(--bak-groen);
+        }
+        .bin.red {
+            border-left: 8px solid var(--bak-rood);
+        }
+
+        @keyframes pulse-green {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.04);
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-10px);
+            }
+            40% {
+                transform: translateX(10px);
+            }
+            60% {
+                transform: translateX(-6px);
+            }
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .exercise-feedback {
+            margin-top: 16px;
+            font-weight: 600;
+            min-height: 30px;
+            font-size: 1.05rem;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+        }
+        .exercise-feedback.success {
+            color: #1B5E20;
+            background: #E8F5E9;
+        }
+        .exercise-feedback.error {
+            color: #B71C1C;
+            background: #FFEBEE;
+        }
+
+        .exercise-actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ======================================================
+                   QUIZ
+                ====================================================== */
+        .quiz-container {
+            background: var(--wit);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            box-shadow: var(--schaduw);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .quiz-progress {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .quiz-progress .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--grijs);
+            transition: var(--transition);
+        }
+        .quiz-progress .dot.active {
+            background: var(--klm-lichtblauw);
+            transform: scale(1.2);
+        }
+        .quiz-progress .dot.done {
+            background: #43A047;
+        }
+        .quiz-progress .dot.wrong {
+            background: #D32F2F;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--klm-blauw);
+            padding: 12px 16px;
+            background: #F8FAFC;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--klm-lichtblauw);
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .quiz-option {
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid var(--grijs);
+            background: var(--wit);
+            text-align: left;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .quiz-option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--lichtgrijs);
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--donkergrijs);
+            flex-shrink: 0;
+        }
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--klm-lichtblauw);
+            background: #F8FBFF;
+            transform: translateX(4px);
+        }
+        .quiz-option:focus-visible {
+            outline: 3px solid var(--klm-lichtblauw);
+            outline-offset: 2px;
+        }
+        .quiz-option.correct {
+            border-color: #43A047;
+            background: #E8F5E9;
+            animation: pulse-green 0.5s ease;
+            font-weight: 700;
+        }
+        .quiz-option.correct .letter {
+            background: #43A047;
+            color: white;
+        }
+        .quiz-option.incorrect {
+            border-color: #D32F2F;
+            background: #FFEBEE;
+            animation: shake 0.5s ease;
+        }
+        .quiz-option.incorrect .letter {
+            background: #D32F2F;
+            color: white;
+        }
+        .quiz-option:disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .quiz-score {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 16px;
+            color: var(--klm-blauw);
+            padding: 12px;
+            background: #F8FAFC;
+            border-radius: var(--radius-sm);
+        }
+        .quiz-nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .quiz-result-detail {
+            margin-top: 12px;
+            padding: 16px;
+            background: #F8FAFC;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        /* ======================================================
+                   CERTIFICAAT
+                ====================================================== */
+        .certificate {
+            background: var(--wit);
+            padding: 36px 32px;
+            border-radius: var(--radius);
+            border: 4px solid var(--klm-geel);
+            max-width: 520px;
+            margin: 20px auto;
+            text-align: center;
+            box-shadow: var(--schaduw-hover);
+        }
+        .certificate .seal {
+            font-size: 3.5rem;
+            margin: 10px 0;
+        }
+        .certificate h3 {
+            color: var(--klm-blauw);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        .certificate p {
+            color: var(--donkergrijs);
+            margin: 6px 0;
+        }
+        .certificate .line {
+            width: 80px;
+            height: 3px;
+            background: var(--klm-geel);
+            margin: 12px auto;
+        }
+
+        /* ======================================================
+                   FOOTER
+                ====================================================== */
+        footer {
+            background: var(--klm-blauw);
+            color: var(--wit);
+            text-align: center;
+            padding: 44px 20px 30px;
+            margin-top: 40px;
+            border-top: 6px solid var(--klm-geel);
+        }
+        footer a {
+            color: var(--klm-lichtblauw);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        footer a:hover {
+            color: var(--klm-geel);
+        }
+        footer .footer-quote {
+            max-width: 650px;
+            margin: 0 auto 20px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        footer .footer-quote span {
+            color: var(--klm-geel);
+            font-weight: 600;
+        }
+        footer .copyright {
+            opacity: 0.6;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        footer .footer-links a {
+            font-size: 0.85rem;
+        }
+
+        /* ======================================================
+                   RESPONSIVE
+                ====================================================== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 20px 70px;
+            }
+            .sticky-nav {
+                gap: 4px;
+                padding: 6px 8px;
+            }
+            .sticky-nav a {
+                font-size: 0.7rem;
+                padding: 5px 10px;
+                border-radius: 14px;
+            }
+            .exercise-wrapper {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .items-panel,
+            .bins-panel {
+                flex: 1 1 auto;
+            }
+            .bin {
+                min-height: 55px;
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+            .draggable {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+            .quiz-container {
+                padding: 20px 16px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .certificate {
+                padding: 24px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    SKIP LINK
+    ============================================================ -->
+    <a href="#home" class="skip-link">Direct naar inhoud</a>
+
+    <!-- ============================================================
+    VOORTGANGSBALK
+    ============================================================ -->
+    <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    STICKY NAVIGATIE
+    ============================================================ -->
+    <nav class="sticky-nav" aria-label="Cursus navigatie">
+        <a href="#home" data-section="home">🏠 Home</a>
+        <a href="#waarom" data-section="waarom">❓ Waarom</a>
+        <a href="#gevaren" data-section="gevaren">⚠️ Gevaren</a>
+        <a href="#regels" data-section="regels">📋 Regels</a>
+        <a href="#bakken" data-section="bakken">🗑️ Bakken</a>
+        <a href="#oefenen" data-section="oefenen">🎯 Oefenen</a>
+        <a href="#test" data-section="test">📝 Eindtest</a>
+        <a href="#bedankt" data-section="bedankt">✅ Klaar</a>
+    </nav>
+
+    <!-- ============================================================
+    HERO
+    ============================================================ -->
+    <header class="hero" id="home">
+        <div class="subtitle">✈️ KLM Group • Technische Dienst</div>
+        <div class="badge">📋 Verplichte cursus</div>
+        <h1>Afvalscheiding voor Monteurs</h1>
+        <p>Professioneel, veilig en verantwoord. Leer in 10 minuten hoe jij bijdraagt aan een veilige werkplek, een duurzame toekomst en hoe we samen kosten besparen.</p>
+        <a class="btn btn-gold" href="#waarom">🚀 Start de cursus</a>
+    </header>
+
+    <!-- ============================================================
+    HOME CONTENT
+    ============================================================ -->
+    <section class="content-section" id="home-content">
+        <h2>📌 Wat ga je leren?</h2>
+        <div class="grid grid-3">
+            <div class="card milieu">
+                <h3>🌍 Waarom afval scheiden?</h3>
+                <p>Ontdek het belang voor milieu, kosten en veiligheid. Elke juiste handeling telt voor een betere wereld.</p>
+            </div>
+            <div class="card danger">
+                <h3>⚠️ Gevaren van verkeerd scheiden</h3>
+                <p>Brandgevaar, giftige dampen, lekkages en hoge boetes. Wij beschermen elkaar en onze omgeving.</p>
+            </div>
+            <div class="card info">
+                <h3>📋 De regels</h3>
+                <p>Wat zijn de KLM-richtlijnen en wetgeving rondom afvalscheiding op de werkvloer?</p>
+            </div>
+            <div class="card blue">
+                <h3>🗑️ De vier afvalbakken</h3>
+                <p>Leer welke bak waarvoor dient: blauw, geel, groen en rood. Herken ze op de werkvloer.</p>
+            </div>
+            <div class="card kosten">
+                <h3>🎯 Zelf oefenen</h3>
+                <p>Sleep afval naar de juiste bak en test je kennis. Oefening baart kunst.</p>
+            </div>
+            <div class="card veiligheid">
+                <h3>📝 Eindtest</h3>
+                <p>Rond de cursus af met een uitgebreide quiz en ontvang je certificaat van deelname.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="number">50%</div>
+                <div class="label">Minder restafval doel 2030</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">14</div>
+                <div class="label">Brandmeldingen in 2022</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">€50K</div>
+                <div class="label">Boete bij milieu-incident</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">100%</div>
+                <div class="label">Jouw bijdrage telt</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    WAAROM
+    ============================================================ -->
+    <div class="section-header" id="waarom">
+        <h2>❓ Waarom afval scheiden?</h2>
+        <p>Drie pijlers: Milieu, Kosten &amp; Veiligheid</p>
+    </div>
+    <section class="content-section">
+        <div class="grid grid-3">
+            <div class="card milieu">
+                <h3>🌍 Milieu</h3>
+                <p>We verminderen restafval en dragen bij aan recycling. Gescheiden afval krijgt een tweede leven als grondstof.</p>
+                <ul>
+                    <li>KLM streeft naar 50% minder afval naar de verbrandingsoven in 2030</li>
+                    <li>Recycling bespaart CO₂-uitstoot</li>
+                    <li>Grondstoffen worden hergebruikt in plaats van verbrand</li>
+                </ul>
+            </div>
+            <div class="card kosten">
+                <h3>💰 Kostenbesparing</h3>
+                <p>Restafval verwerken is duur. Hoe beter wij scheiden, hoe lager de kosten voor KLM.</p>
+                <ul>
+                    <li>Besparing die we kunnen investeren in vakmanschap</li>
+                    <li>Lagere afvalverwerkingskosten</li>
+                    <li>Minder boetes en claims</li>
+                </ul>
+            </div>
+            <div class="card veiligheid">
+                <h3>🦺 Veiligheid</h3>
+                <p>Gevaarlijk afval zoals olie, batterijen of chemicaliën moet apart. Zo voorkomen we:</p>
+                <ul>
+                    <li>Brand en explosies</li>
+                    <li>Lekkages en bodemvervuiling</li>
+                    <li>Gezondheidsschade voor medewerkers</li>
+                    <li>Dure boetes en reputatieschade</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-block green-bg">
+            <h3>💡 Wist je dat?</h3>
+            <ul>
+                <li>Een verkeerd weggegooid oliefilter kan leiden tot een brand die een hele werkplaats in gevaar brengt.</li>
+                <li>KLM verwerkt jaarlijks duizenden tonnen afval. Jouw bijdrage maakt het verschil.</li>
+                <li>Goed scheiden begint bij bewustwording. Deze cursus is de eerste stap.</li>
+            </ul>
+        </div>
+
+        <div class="btn-group">
+            <a class="btn" href="#gevaren">Volgende stap → Gevaren</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    GEVAREN
+    ============================================================ -->
+    <div class="section-header" id="gevaren" style="background: #B71C1C;">
+        <h2>⚠️ Gevaren van verkeerd afval</h2>
+        <p>Dit gebeurt er als we niet goed scheiden</p>
+    </div>
+    <section class="content-section">
+        <div class="grid grid-3">
+            <div class="card danger">
+                <h3>🔥 Brandgevaar</h3>
+                <p>Olie- en vetresten, oplosmiddelen en batterijen kunnen zelfontbranding veroorzaken.</p>
+                <ul>
+                    <li>In 2022 waren er 14 brandmeldingen op KLM-werkplaatsen door verkeerd afval</li>
+                    <li>Een kleine vonk kan voldoende zijn</li>
+                    <li>Brandveiligheid begint bij correct scheiden</li>
+                </ul>
+            </div>
+            <div class="card danger">
+                <h3>☣️ Giftige dampen</h3>
+                <p>Chemische resten in de verkeerde bak kunnen bij verbranding giftige stoffen vrijkomen.</p>
+                <ul>
+                    <li>Gezondheidsrisico's voor medewerkers</li>
+                    <li>Schade aan de omgeving</li>
+                    <li>Langdurige gezondheidseffecten</li>
+                </ul>
+            </div>
+            <div class="card danger">
+                <h3>💧 Bodem- en watervervuiling</h3>
+                <p>Olie en chemicaliën die weglekken in de grond of het riool kunnen leiden tot hoge boetes.</p>
+                <ul>
+                    <li>Kosten kunnen oplopen tot € 50.000 per incident</li>
+                    <li>Bodemverontreiniging is nauwelijks te herstellen</li>
+                    <li>Gevolgen voor het grondwater</li>
+                </ul>
+            </div>
+            <div class="card danger">
+                <h3>📜 Wettelijke boetes</h3>
+                <p>De Inspectie Leefomgeving en Transport (ILT) handhaaft streng.</p>
+                <ul>
+                    <li>Boetes tot € 50.000 per overtreding</li>
+                    <li>Vergunningen kunnen worden ingetrokken</li>
+                    <li>Reputatieschade voor KLM</li>
+                </ul>
+            </div>
+            <div class="card danger">
+                <h3>👷 Gezondheidsrisico's</h3>
+                <p>Verkeerd afval kan leiden tot directe gezondheidsproblemen voor monteurs.</p>
+                <ul>
+                    <li>Huidirritatie en brandwonden</li>
+                    <li>Ademhalingsproblemen</li>
+                    <li>Langdurige ziektes</li>
+                </ul>
+            </div>
+            <div class="card danger">
+                <h3>📉 Productiviteitsverlies</h3>
+                <p>Incidenten door verkeerd afval leiden tot stilstand en vertraging.</p>
+                <ul>
+                    <li>Werkplaatsen moeten worden ontruimd</li>
+                    <li>Schoonmaak en herstel kosten tijd</li>
+                    <li>Vertraging in werkzaamheden</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert-box alert-danger">
+            🚨 <strong>KLM Veiligheidsregel:</strong><br>
+            <em>"Bij twijfel? Vraag het aan je leidinggevende. Gevaarlijk afval hoort altijd in de juiste, daarvoor bestemde bak. Veiligheid gaat boven alles."</em>
+        </div>
+
+        <div class="btn-group">
+            <a class="btn" href="#regels">Volgende stap → De regels</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    REGELS
+    ============================================================ -->
+    <div class="section-header" id="regels" style="background: #00695C;">
+        <h2>📋 De regels voor afvalscheiding</h2>
+        <p>KLM-richtlijnen en wetgeving</p>
+    </div>
+    <section class="content-section">
+        <div class="grid grid-3">
+            <div class="card info">
+                <h3>📌 KLM Interne Richtlijnen</h3>
+                <ul>
+                    <li>Afval moet direct bij de bron worden gescheiden</li>
+                    <li>Elke werkplaats heeft de vier kleurbakken</li>
+                    <li>Gevaarlijk afval nooit bij restafval</li>
+                    <li>Bij twijfel: vraag het aan je leidinggevende</li>
+                    <li>Regelmatige steekproeven door de HSE-afdeling</li>
+                </ul>
+            </div>
+            <div class="card info">
+                <h3>⚖️ Wet- en regelgeving</h3>
+                <ul>
+                    <li>Wet milieubeheer (Wm)</li>
+                    <li>EU-verordening afvalstoffen</li>
+                    <li>Regeling gevaarlijke stoffen</li>
+                    <li>Inspectie Leefomgeving en Transport (ILT)</li>
+                    <li>Milieubeheerbedrijven voeren controles uit</li>
+                </ul>
+            </div>
+            <div class="card info">
+                <h3>✅ Wat wordt er gecontroleerd?</h3>
+                <ul>
+                    <li>Correcte scheiding aan de bron</li>
+                    <li>Juiste gebruik van kleurbakken</li>
+                    <li>Geen gevaarlijk afval in restafval</li>
+                    <li>Administratie van afvalstromen</li>
+                    <li>Periodieke audits en inspecties</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-block blue-bg">
+            <h3>📊 Wat gebeurt er met ons afval?</h3>
+            <ul>
+                <li><strong>Papier &amp; Karton:</strong> Wordt gerecycled tot nieuw papier en verpakkingsmateriaal</li>
+                <li><strong>Plastic &amp; Blik:</strong> Wordt gerecycled tot nieuwe plastic producten en metaal</li>
+                <li><strong>Organisch afval:</strong> Wordt gecomposteerd tot biobrandstof of meststof</li>
+                <li><strong>Gevaarlijk afval:</strong> Wordt veilig verwerkt door gespecialiseerde bedrijven</li>
+            </ul>
+        </div>
+
+        <div class="btn-group">
+            <a class="btn" href="#bakken">Volgende stap → De bakken</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    BAKKEN
+    ============================================================ -->
+    <div class="section-header" id="bakken">
+        <h2>🗑️ De vier afvalbakken</h2>
+        <p>Herken ze aan de kleur op de werkvloer</p>
+    </div>
+    <section class="content-section">
+        <div class="grid grid-3">
+            <div class="card blue">
+                <h3>🔵 Blauw – Papier &amp; Karton</h3>
+                <p><strong>Wat mag erin:</strong></p>
+                <ul>
+                    <li>Papieren handdoeken</li>
+                    <li>Kartonnen bekers (schoon)</li>
+                    <li>Kantoorpapier</li>
+                    <li>Verpakkingskarton</li>
+                    <li>Kranten en tijdschriften</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>Let op:</strong> Schoon en droog aanleveren. Vochtig papier hoort bij restafval.</p>
+            </div>
+            <div class="card yellow">
+                <h3>🟡 Geel – Plastic &amp; Blik</h3>
+                <p><strong>Wat mag erin:</strong></p>
+                <ul>
+                    <li>Plastic bekers en flessen</li>
+                    <li>Folie en plastic verpakkingen</li>
+                    <li>Lege blikjes</li>
+                    <li>Plastic zakjes en tassen</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>Let op:</strong> Geen piepschuim, volle verpakkingen of chemische vloeistoffen.</p>
+            </div>
+            <div class="card green">
+                <h3>🟢 Groen – Organisch / GFT</h3>
+                <p><strong>Wat mag erin:</strong></p>
+                <ul>
+                    <li>Etensresten (geen vlees)</li>
+                    <li>Appelklokhuizen en fruitresten</li>
+                    <li>Koffiedik en filters</li>
+                    <li>Theezakjes</li>
+                    <li>Gras en plantenresten</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>Let op:</strong> Geen vloeistoffen, verpakkingsmateriaal of plastic.</p>
+            </div>
+            <div class="card red">
+                <h3>🔴 Rood – Gevaarlijk afval</h3>
+                <p><strong>Wat mag erin:</strong></p>
+                <ul>
+                    <li>Olie en smeermiddelen</li>
+                    <li>Batterijen en accu's</li>
+                    <li>Verfresten en oplosmiddelen</li>
+                    <li>Chemicaliën en reinigingsmiddelen</li>
+                    <li>Oliefilters en vetresten</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>Let op:</strong> Gebruik handschoenen en volg de veiligheidsvoorschriften. Nooit bij restafval!</p>
+            </div>
+            <div class="card info">
+                <h3>⚪ Grijs – Restafval</h3>
+                <p><strong>Wat mag erin:</strong></p>
+                <ul>
+                    <li>Vuil en nat papier</li>
+                    <li>Piepschuim</li>
+                    <li>Kapotte schoonmaakdoeken</li>
+                    <li>Alles wat niet in de andere bakken hoort</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>Let op:</strong> Gevaarlijk afval hoort hier nooit in!</p>
+            </div>
+            <div class="card info">
+                <h3>📋 Extra - Inzamelpunten</h3>
+                <ul>
+                    <li>Klein chemisch afval (KCA) wordt apart ingezameld</li>
+                    <li>Olievaten en vaten worden door speciale bedrijven opgehaald</li>
+                    <li>Elektronisch afval (e-waste) heeft een eigen stroom</li>
+                    <li>Vraag aan je leidinggevende waar de speciale inzamelpunten zijn</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-block yellow-bg">
+            <h3>💡 Praktische tip voor op de werkvloer</h3>
+            <p style="color:var(--donkergrijs);">Hang een overzicht bij de afvalbakken zodat iedereen snel kan zien wat waar hoort. Dit voorkomt fouten en bespaart tijd.</p>
+        </div>
+
+        <div class="btn-group">
+            <a class="btn" href="#oefenen">Volgende stap → Oefenen</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    OEFENING
+    ============================================================ -->
+    <div class="section-header" id="oefenen">
+        <h2>🎯 Oefening: Sleep het afval naar de juiste bak</h2>
+        <p>Versleep elk item naar de bijbehorende bak</p>
+    </div>
+    <section class="content-section">
+        <div class="exercise-wrapper" id="exerciseContainer">
+            <div class="items-panel">
+                <h3>📦 Afvalitems (8 stuks)</h3>
+                <div id="itemsList">
+                    <div class="draggable" draggable="true" data-type="papier" id="item-papier">
+                        📄 Papieren handdoek
+                    </div>
+                    <div class="draggable" draggable="true" data-type="plastic" id="item-plastic">
+                        🥤 Plastic beker
+                    </div>
+                    <div class="draggable" draggable="true" data-type="organisch" id="item-organisch">
+                        🍎 Appelklokhuis
+                    </div>
+                    <div class="draggable" draggable="true" data-type="gevaarlijk" id="item-gevaarlijk">
+                        🛢️ Oliefilter
+                    </div>
+                    <div class="draggable" draggable="true" data-type="papier" id="item-karton">
+                        📦 Kartonnen doos
+                    </div>
+                    <div class="draggable" draggable="true" data-type="plastic" id="item-blik">
+                        🥫 Leeg blikje
+                    </div>
+                    <div class="draggable" draggable="true" data-type="organisch" id="item-koffie">
+                        ☕ Koffiedik
+                    </div>
+                    <div class="draggable" draggable="true" data-type="gevaarlijk" id="item-batterij">
+                        🔋 Batterij
+                    </div>
+                </div>
+                <p class="exercise-feedback" id="exerciseFeedback" aria-live="polite"></p>
+                <div class="exercise-actions">
+                    <button class="btn btn-outline btn-small" id="resetExercise" type="button">🔄 Opnieuw proberen</button>
+                </div>
+            </div>
+
+            <div class="bins-panel">
+                <h3>🗑️ Afvalbakken</h3>
+                <div class="bin blue" data-accept="papier" id="bin-papier">
+                    <span class="bin-icon">🔵</span> Blauw – Papier
+                </div>
+                <div class="bin yellow" data-accept="plastic" id="bin-plastic">
+                    <span class="bin-icon">🟡</span> Geel – Plastic
+                </div>
+                <div class="bin green" data-accept="organisch" id="bin-organisch">
+                    <span class="bin-icon">🟢</span> Groen – Organisch
+                </div>
+                <div class="bin red" data-accept="gevaarlijk" id="bin-gevaarlijk">
+                    <span class="bin-icon">🔴</span> Rood – Gevaarlijk
+                </div>
+            </div>
+        </div>
+
+        <div class="info-block green-bg" style="margin-top:20px;">
+            <h3>🎯 Tip voor de oefening</h3>
+            <p style="color:var(--donkergrijs);">Sleep elk item naar de juiste bak. Als je het goed hebt, verdwijnt het item. Als je het fout hebt, schudt de bak en kun je het opnieuw proberen. Succes!</p>
+        </div>
+
+        <div class="btn-group">
+            <a class="btn" href="#test" style="margin-top: 10px;">Volgende stap → Eindtest</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    EINDTEST
+    ============================================================ -->
+    <div class="section-header" id="test">
+        <h2>📝 Eindtest</h2>
+        <p>Test je kennis met deze uitgebreide quiz</p>
+    </div>
+    <section class="content-section">
+        <div class="quiz-container" id="quizContainer" aria-label="Quiz over afvalscheiding">
+            <div class="quiz-progress" id="quizProgress"></div>
+            <p class="quiz-question" id="quizQuestion"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <p class="quiz-score" id="quizScore" aria-live="polite"></p>
+            <div class="quiz-nav">
+                <button class="btn btn-outline btn-small" id="quizRetry" style="display:none;" type="button">🔄 Quiz opnieuw</button>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top: 24px;">
+            <a class="btn btn-success" href="#bedankt">Afronden →</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    BEDANKT / CERTIFICAAT
+    ============================================================ -->
+    <div class="section-header" id="bedankt">
+        <h2>✅ Bedankt voor het volgen van de cursus!</h2>
+        <p>Je bent nu klaar om correct afval te scheiden</p>
+    </div>
+    <section class="content-section" style="text-align:center;">
+        <p style="font-size:1.2rem; max-width:600px; margin:0 auto 16px; font-weight:500;">
+            Je hebt de basis van afvalscheiding onder de knie. Vanaf vandaag scheiden we het samen goed op de werkvloer.
+        </p>
+        <p style="color:var(--donkergrijs); font-size:1.05rem;">Bij twijfel? Kijk naar de kleur van de bak of vraag het aan je leidinggevende.</p>
+
+        <div class="certificate">
+            <div class="seal">🏅</div>
+            <h3>Certificaat van Deelname</h3>
+            <div class="line"></div>
+            <p>Deze cursus is met succes afgerond.</p>
+            <p style="font-size:0.9rem; color:var(--donkergrijs);">KLM Afvalscheiding voor Monteurs</p>
+            <p style="font-size:0.8rem; color:var(--donkergrijs); margin-top:8px;">Datum: <span id="certDate"></span></p>
+        </div>
+
+        <div style="margin-top:24px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:16px; max-width:700px; margin-left:auto; margin-right:auto;">
+            <div style="background:#E8F5E9; padding:16px; border-radius:var(--radius); border-left:4px solid #43A047;">
+                <p style="font-weight:700; color:#1B5E20;">✅ Milieu</p>
+                <p style="font-size:0.9rem; color:var(--donkergrijs);">Je draagt bij aan een duurzamere wereld</p>
+            </div>
+            <div style="background:#FFF8E1; padding:16px; border-radius:var(--radius); border-left:4px solid #F57C00;">
+                <p style="font-weight:700; color:#E65100;">💰 Kosten</p>
+                <p style="font-size:0.9rem; color:var(--donkergrijs);">Je bespaart KLM geld</p>
+            </div>
+            <div style="background:#FFEBEE; padding:16px; border-radius:var(--radius); border-left:4px solid #D32F2F;">
+                <p style="font-weight:700; color:#B71C1C;">🦺 Veiligheid</p>
+                <p style="font-size:0.9rem; color:var(--donkergrijs);">Je beschermt jezelf en je collega's</p>
+            </div>
+        </div>
+
+        <div class="alert-box alert-info" style="max-width:550px; margin:24px auto 0;">
+            📌 <strong>KLM Veiligheidsregel:</strong><br>
+            "Gevaarlijk afval hoort altijd in de juiste, daarvoor bestemde bak. Nooit bij het restafval. Zo beschermen we onszelf en onze collega's."
+        </div>
+
+        <a class="btn" href="#home" style="margin-top:24px;">🏠 Terug naar home</a>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="footer-quote">
+            “Samen scheiden we met liefde voor onze planeet.<br>
+            Want wat we hier goed doen, dragen we overal mee naartoe.”
+            <br><span>— KLM Technisch Team</span>
+        </div>
+        <div>
+            © 2026 KLM Afvalscheiding – Professionele Cursus voor Monteurs &nbsp;|&nbsp;
+            <a href="#home">Terug naar boven ↑</a>
+        </div>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#waarom">Waarom</a>
+            <a href="#gevaren">Gevaren</a>
+            <a href="#regels">Regels</a>
+            <a href="#bakken">Bakken</a>
+            <a href="#oefenen">Oefenen</a>
+            <a href="#test">Eindtest</a>
+            <a href="#bedankt">Certificaat</a>
+        </div>
+        <div class="copyright">Alle rechten voorbehouden. KLM Group. Deze cursus is ontwikkeld voor intern gebruik.</div>
+    </footer>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ──────────────────────────────────────────────
+            // DATUM OP CERTIFICAAT
+            // ──────────────────────────────────────────────
+            const today = new Date();
+            const dateStr = today.getDate() + '-' + (today.getMonth() + 1) + '-' + today.getFullYear();
+            const certDate = document.getElementById('certDate');
+            if (certDate) certDate.textContent = dateStr;
+
+            // ──────────────────────────────────────────────
+            // VOORTGANGSBALK & ACTIEVE NAVIGATIE
+            // ──────────────────────────────────────────────
+            const progressBar = document.getElementById('progressBar');
+            const navLinks = document.querySelectorAll('.sticky-nav a');
+            const sections = [];
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const el = document.querySelector(href);
+                    if (el) sections.push({ id: href.substring(1), el, link });
+                }
+            });
+
+            function updateProgressAndNav() {
+                const scrollY = window.scrollY + 120;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = Math.min(100, Math.round((window.scrollY / docHeight) * 100));
+                progressBar.style.width = progress + '%';
+
+                let activeId = sections.length > 0 ? sections[0].id : null;
+                sections.forEach(s => {
+                    const top = s.el.getBoundingClientRect().top + window.scrollY;
+                    if (scrollY >= top - 100) {
+                        activeId = s.id;
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    const id = href ? href.substring(1) : '';
+                    if (id === activeId) {
+                        link.classList.add('nav-active');
+                    } else {
+                        link.classList.remove('nav-active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateProgressAndNav, { passive: true });
+            window.addEventListener('resize', updateProgressAndNav, { passive: true });
+            updateProgressAndNav();
+
+            // ──────────────────────────────────────────────
+            // DRAG & DROP (MUIS + TOUCH)
+            // ──────────────────────────────────────────────
+            const draggables = document.querySelectorAll('.draggable');
+            const bins = document.querySelectorAll('.bin');
+            const exerciseFeedback = document.getElementById('exerciseFeedback');
+            const resetBtn = document.getElementById('resetExercise');
+            const itemsList = document.getElementById('itemsList');
+            let correctCount = 0;
+            const totalItems = draggables.length;
+
+            function updateFeedback() {
+                if (correctCount === totalItems) {
+                    exerciseFeedback.textContent = '🎉 Uitstekend! Alle ' + totalItems + ' items zijn correct gesorteerd!';
+                    exerciseFeedback.className = 'exercise-feedback success';
+                } else {
+                    exerciseFeedback.textContent = '✅ ' + correctCount + ' van de ' + totalItems + ' items goed geplaatst.';
+                    exerciseFeedback.className = 'exercise-feedback';
+                }
+            }
+
+            function resetAllItems() {
+                const allItems = document.querySelectorAll('.draggable');
+                allItems.forEach(item => {
+                    item.classList.remove('placed', 'dragging');
+                    item.style.opacity = '';
+                    item.style.pointerEvents = '';
+                    // Verwijder eventuele touch clones
+                    const clone = document.querySelector('.touch-clone');
+                    if (clone) clone.remove();
+                    itemsList.appendChild(item);
+                });
+                bins.forEach(bin => {
+                    bin.classList.remove('highlight-good', 'highlight-bad', 'drag-over', 'drag-over-wrong');
+                    bin.style.background = '';
+                    bin.style.borderColor = '';
+                    bin.style.borderStyle = '';
+                });
+                correctCount = 0;
+                exerciseFeedback.textContent = '';
+                exerciseFeedback.className = 'exercise-feedback';
+            }
+
+            resetBtn.addEventListener('click', resetAllItems);
+
+            // ─── MUIS DRAG ───
+            draggables.forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    if (this.classList.contains('placed')) {
+                        e.preventDefault();
+                        return;
+                    }
+                    this.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', this.dataset.type);
+                    e.dataTransfer.setData('text/id', this.id);
+                });
+
+                item.addEventListener('dragend', function(e) {
+                    this.classList.remove('dragging');
+                    bins.forEach(b => {
+                        b.classList.remove('drag-over', 'drag-over-wrong');
+                        b.style.background = '';
+                        b.style.borderColor = '';
+                        b.style.borderStyle = '';
+                    });
+                    // Verwijder touch clone
+                    const clone = document.querySelector('.touch-clone');
+                    if (clone) clone.remove();
+                });
+            });
+
+            bins.forEach(bin => {
+                bin.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    const dragging = document.querySelector('.dragging');
+                    if (dragging) {
+                        if (dragging.dataset.type === this.dataset.accept) {
+                            this.classList.add('drag-over');
+                            this.classList.remove('drag-over-wrong');
+                        } else {
+                            this.classList.add('drag-over-wrong');
+                            this.classList.remove('drag-over');
+                        }
+                    }
+                });
+
+                bin.addEventListener('dragleave', function(e) {
+                    this.classList.remove('drag-over', 'drag-over-wrong');
+                    this.style.background = '';
+                    this.style.borderColor = '';
+                    this.style.borderStyle = '';
+                });
+
+                bin.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over', 'drag-over-wrong');
+                    this.style.background = '';
+                    this.style.borderColor = '';
+                    this.style.borderStyle = '';
+
+                    const itemType = e.dataTransfer.getData('text/plain');
+                    const itemId = e.dataTransfer.getData('text/id');
+                    const draggedItem = document.getElementById(itemId);
+
+                    if (!draggedItem || draggedItem.classList.contains('placed')) return;
+
+                    if (itemType === this.dataset.accept) {
+                        this.classList.add('highlight-good');
+                        draggedItem.classList.add('placed');
+                        draggedItem.classList.remove('dragging');
+                        correctCount++;
+                        updateFeedback();
+                        if (draggedItem.parentNode === itemsList) {
+                            itemsList.removeChild(draggedItem);
+                            this.appendChild(draggedItem);
+                        }
+                        setTimeout(() => {
+                            this.classList.remove('highlight-good');
+                        }, 800);
+                    } else {
+                        this.classList.add('highlight-bad');
+                        setTimeout(() => {
+                            this.classList.remove('highlight-bad');
+                        }, 800);
+                    }
+                });
+            });
+
+            // ─── TOUCH DRAG ───
+            let touchDragItem = null;
+            let touchClone = null;
+            let touchOffsetX = 0;
+            let touchOffsetY = 0;
+
+            document.querySelectorAll('.draggable:not(.placed)').forEach(item => {
+                item.addEventListener('touchstart', function(e) {
+                    if (this.classList.contains('placed')) return;
+
+                    const touch = e.touches[0];
+                    const rect = this.getBoundingClientRect();
+                    touchOffsetX = touch.clientX - rect.left;
+                    touchOffsetY = touch.clientY - rect.top;
+
+                    touchDragItem = this;
+                    this.classList.add('dragging');
+
+                    // Clone voor visuele feedback
+                    touchClone = this.cloneNode(true);
+                    touchClone.className = 'touch-clone ' + this.className;
+                    touchClone.style.position = 'fixed';
+                    touchClone.style.pointerEvents = 'none';
+                    touchClone.style.zIndex = '9999';
+                    touchClone.style.width = rect.width + 'px';
+                    touchClone.style.opacity = '0.85';
+                    touchClone.style.transform = 'scale(1.05)';
+                    touchClone.style.border = '3px solid var(--klm-lichtblauw)';
+                    touchClone.style.background = '#FFFEF0';
+                    touchClone.style.boxShadow = '0 12px 40px rgba(0,0,0,0.3)';
+                    touchClone.style.borderRadius = 'var(--radius-sm)';
+                    touchClone.style.padding = '14px 16px';
+                    touchClone.style.fontWeight = '500';
+                    touchClone.style.display = 'flex';
+                    touchClone.style.alignItems = 'center';
+                    touchClone.style.gap = '10px';
+                    touchClone.style.maxWidth = '280px';
+                    touchClone.style.whiteSpace = 'nowrap';
+                    document.body.appendChild(touchClone);
+
+                    updateTouchPosition(touch.clientX, touch.clientY);
+                }, { passive: true });
+
+                item.addEventListener('touchmove', function(e) {
+                    e.preventDefault();
+                    if (!touchDragItem || !touchClone) return;
+
+                    const touch = e.touches[0];
+                    updateTouchPosition(touch.clientX, touch.clientY);
+
+                    // Check welke bak onder de vinger zit
+                    const elementUnderFinger = document.elementFromPoint(touch.clientX, touch.clientY);
+                    const bin = elementUnderFinger ? elementUnderFinger.closest('.bin') : null;
+
+                    bins.forEach(b => {
+                        b.classList.remove('drag-over', 'drag-over-wrong');
+                        b.style.background = '';
+                        b.style.borderColor = '';
+                        b.style.borderStyle = '';
+                    });
+
+                    if (bin && touchDragItem && !touchDragItem.classList.contains('placed')) {
+                        if (touchDragItem.dataset.type === bin.dataset.accept) {
+                            bin.classList.add('drag-over');
+                        } else {
+                            bin.classList.add('drag-over-wrong');
+                        }
+                    }
+                }, { passive: false });
+
+                item.addEventListener('touchend', function(e) {
+                    if (!touchDragItem) return;
+
+                    const touch = e.changedTouches[0];
+                    const elementUnderFinger = document.elementFromPoint(touch.clientX, touch.clientY);
+                    const bin = elementUnderFinger ? elementUnderFinger.closest('.bin') : null;
+
+                    // Verwijder clone
+                    if (touchClone && touchClone.parentNode) {
+                        touchClone.parentNode.removeChild(touchClone);
+                    }
+                    touchClone = null;
+
+                    bins.forEach(b => {
+                        b.classList.remove('drag-over', 'drag-over-wrong');
+                        b.style.background = '';
+                        b.style.borderColor = '';
+                        b.style.borderStyle = '';
+                    });
+
+                    if (bin && touchDragItem && !touchDragItem.classList.contains('placed')) {
+                        const itemType = touchDragItem.dataset.type;
+
+                        if (itemType === bin.dataset.accept) {
+                            bin.classList.add('highlight-good');
+                            touchDragItem.classList.add('placed');
+                            touchDragItem.classList.remove('dragging');
+                            correctCount++;
+                            updateFeedback();
+                            if (touchDragItem.parentNode === itemsList) {
+                                itemsList.removeChild(touchDragItem);
+                                bin.appendChild(touchDragItem);
+                            }
+                            setTimeout(() => {
+                                bin.classList.remove('highlight-good');
+                            }, 800);
+                        } else {
+                            bin.classList.add('highlight-bad');
+                            setTimeout(() => {
+                                bin.classList.remove('highlight-bad');
+                            }, 800);
+                        }
+                    }
+
+                    touchDragItem.classList.remove('dragging');
+                    touchDragItem = null;
+                }, { passive: true });
+            });
+
+            function updateTouchPosition(x, y) {
+                if (touchClone) {
+                    touchClone.style.left = (x - touchOffsetX) + 'px';
+                    touchClone.style.top = (y - touchOffsetY) + 'px';
+                }
+            }
+
+            updateFeedback();
+
+            // ──────────────────────────────────────────────
+            // QUIZ
+            // ──────────────────────────────────────────────
+            const quizData = [{
+                question: "Waar hoort een oliefilter thuis?",
+                options: ["Blauwe bak (papier)", "Gele bak (plastic)", "Groene bak (organisch)", "Rode bak (gevaarlijk afval)"],
+                correct: 3
+            }, {
+                question: "Wat is een groot gevaar van verkeerd afval?",
+                options: ["Brandgevaar", "Kostenbesparing", "Meer ruimte", "Minder werk"],
+                correct: 0
+            }, {
+                question: "Waarom is afvalscheiding belangrijk voor KLM?",
+                options: ["Alleen voor het milieu", "Voor milieu, kosten en veiligheid", "Alleen voor de wet", "Het maakt niet uit"],
+                correct: 1
+            }, {
+                question: "Welk afval hoort in de gele bak?",
+                options: ["Papieren handdoeken", "Plastic bekers en blikjes", "Appelklokhuizen", "Batterijen"],
+                correct: 1
+            }, {
+                question: "Wat is de KLM-regel bij twijfel over afval?",
+                options: ["Gooi het in de grijze bak", "Vraag het aan je leidinggevende", "Laat het liggen", "Gooi het buiten"],
+                correct: 1
+            }, {
+                question: "Welke kleur heeft de bak voor gevaarlijk afval?",
+                options: ["Blauw", "Geel", "Groen", "Rood"],
+                correct: 3
+            }, {
+                question: "Wat gebeurt er met gevaarlijk afval dat in de verkeerde bak zit?",
+                options: ["Het wordt alsnog gerecycled", "Het kan brand of lekkage veroorzaken", "Het verdwijnt vanzelf",
+                    "Er gebeurt niets"
+                ],
+                correct: 1
+            }, {
+                question: "Waarom moet papier en karton schoon en droog zijn?",
+                options: ["Anders kan het niet gerecycled worden", "Het is zwaarder", "Het ruikt beter",
+                    "Het is makkelijker te vervoeren"
+                ],
+                correct: 0
+            }, {
+                question: "Wat is het doel van KLM voor 2030?",
+                options: ["Meer afval produceren", "50% minder restafval", "Alle afval verbranden", "Niks veranderen"],
+                correct: 1
+            }, {
+                question: "Wat is de eerste stap bij afvalscheiding?",
+                options: ["Alles bij elkaar gooien", "Scheiden aan de bron", "Het laten staan", "Het buiten zetten"],
+                correct: 1
+            }];
+
+            const letters = ['A', 'B', 'C', 'D'];
+            let currentQuestion = 0;
+            let score = 0;
+            let quizAnswered = false;
+            const quizResults = [];
+
+            const quizQuestion = document.getElementById('quizQuestion');
+            const quizOptions = document.getElementById('quizOptions');
+            const quizScore = document.getElementById('quizScore');
+            const quizRetry = document.getElementById('quizRetry');
+            const quizProgress = document.getElementById('quizProgress');
+
+            function loadQuizQuestion(index) {
+                if (index >= quizData.length) {
+                    showQuizResult();
+                    return;
+                }
+
+                quizAnswered = false;
+                const data = quizData[index];
+                quizQuestion.textContent = 'Vraag ' + (index + 1) + ' van ' + quizData.length + ': ' + data.question;
+                quizOptions.innerHTML = '';
+
+                // Progress dots
+                quizProgress.innerHTML = '';
+                quizData.forEach((_, i) => {
+                    const dot = document.createElement('span');
+                    dot.className = 'dot';
+                    if (i === index) dot.classList.add('active');
+                    if (i < index) {
+                        if (quizResults[i] === true) dot.classList.add('done');
+                        else if (quizResults[i] === false) dot.classList.add('wrong');
+                    }
+                    quizProgress.appendChild(dot);
+                });
+
+                data.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.innerHTML = `<span class="letter">${letters[i]}</span> ${opt}`;
+                    btn.className = 'quiz-option';
+                    btn.dataset.index = i;
+                    btn.addEventListener('click', function() {
+                        handleQuizAnswer(i, data.correct, index);
+                    });
+                    quizOptions.appendChild(btn);
+                });
+
+                quizScore.textContent = '';
+                quizRetry.style.display = 'none';
+            }
+
+            function handleQuizAnswer(selected, correct, index) {
+                if (quizAnswered) return;
+                quizAnswered = true;
+
+                const options = quizOptions.querySelectorAll('.quiz-option');
+                options.forEach((btn, i) => {
+                    btn.disabled = true;
+                    if (i === correct) {
+                        btn.classList.add('correct');
+                    } else if (i === selected && selected !== correct) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+
+                const isCorrect = selected === correct;
+                if (isCorrect) {
+                    score++;
+                }
+                quizResults[index] = isCorrect;
+
+                // Update progress dot
+                const dots = quizProgress.querySelectorAll('.dot');
+                if (dots[index]) {
+                    dots[index].classList.remove('active');
+                    if (isCorrect) dots[index].classList.add('done');
+                    else dots[index].classList.add('wrong');
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    if (currentQuestion < quizData.length) {
+                        loadQuizQuestion(currentQuestion);
+                    } else {
+                        showQuizResult();
+                    }
+                }, 1200);
+            }
+
+            function showQuizResult() {
+                const percentage = Math.round((score / quizData.length) * 100);
+                let message = '';
+                let emoji = '';
+                if (percentage === 100) { emoji = '🎉';
+                    message = 'Perfect! Je hebt alles goed!'; } else if (percentage >= 80) { emoji = '🌟';
+                    message = 'Uitstekend! Je hebt een goed begrip!'; } else if (percentage >= 60) { emoji = '👍';
+                    message = 'Goed gedaan! Bekijk nog even de onderdelen die je miste.'; } else { emoji = '📖';
+                    message = 'Probeer de cursus nog eens te bekijken. Oefening baart kunst!'; }
+
+                quizQuestion.textContent = '📊 Quiz afgerond!';
+                quizOptions.innerHTML = '';
+                quizScore.innerHTML = `
+                            <div style="font-size:2rem; margin-bottom:8px;">${emoji}</div>
+                            Je score: <strong>${score}</strong> van de <strong>${quizData.length}</strong> (${percentage}%)<br>
+                            <span style="font-size:1rem; color:var(--donkergrijs);">${message}</span>
+                        `;
+                quizRetry.style.display = 'inline-block';
+
+                // Alle dots groen of rood
+                const dots = quizProgress.querySelectorAll('.dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.remove('active');
+                    if (quizResults[i] === true) dot.classList.add('done');
+                    else if (quizResults[i] === false) dot.classList.add('wrong');
+                });
+            }
+
+            quizRetry.addEventListener('click', function() {
+                currentQuestion = 0;
+                score = 0;
+                quizResults.length = 0;
+                quizRetry.style.display = 'none';
+                loadQuizQuestion(0);
+            });
+
+            // Start quiz
+            loadQuizQuestion(0);
+
+            // ──────────────────────────────────────────────
+            // CONSOLE BEVESTIGING
+            // ──────────────────────────────────────────────
+            console.log('✅ KLM Afvalscheiding Cursus geladen!');
+            console.log('📦 ' + totalItems + ' afvalitems om te sorteren');
+            console.log('📝 ' + quizData.length + ' quizvragen');
+
+        })();
+    </script>
+
+</body>
+</html>
